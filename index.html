@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="Kelly Daniel" />
+    <title>Bear Ninja Hunter - Prototype</title>
+  </head>
+
+  <body>
+    <p id="result">
+      Your results will appear here after you enter your information.
+    </p>
+
+    <script type="text/javascript">
+      // -----------------------------------------------
+      // Bear Ninja Hunter - Prototype Version 3 (CA8)
+      // Author: Kelly Daniel
+      // Description: Variables declared at top + array of game choices
+      // -----------------------------------------------
+
+      // ====== Variable Declarations ======
+
+      // Immutable variables (const)
+      const validChoices = ["bear", "ninja", "hunter"]; // array holding the game choices
+      const resultElementId = "result"; // HTML element ID for displaying results
+
+      // Mutable variables (let)
+      let playerName = "";
+      let playerSelection = ""; // player's choice
+      let computerSelection = ""; // randomized
+      let resultMessage = ""; // message displaying round result
+      let playAgain = true; // control for replay loop
+      let again = ""; //stores replay prompt y/n
+      let computerIndex = 0; //holds the random number
+      let gameMessage = "";
+
+      // LOGIC
+
+      // Prompt the player to enter their name, handle cancel at beginning prompt
+      playerName = prompt(
+        "Welcome to Bear Hunter Ninja! Please enter your name to get started:"
+      );
+      if (playerName === null) {
+        document.getElementById(resultElementId).innerHTML =
+          "Game canceled. Please press F5 to play again.";
+        playAgain = false;
+      } else {
+        alert("Hi " + playerName + " Let's Play!!");
+      }
+
+      while (playAgain) {
+        // Prompt for the player's choice (Bear, Ninja, or Hunter)
+        playerSelection = prompt("Who are you: Bear, Ninja, or Hunter?");
+
+        // Handle cancel or invalid input before running the game
+        if (playerSelection === null) {
+          document.getElementById(resultElementId).innerHTML =
+            "Game canceled. Please press F5 to play again.";
+          playAgain = false;
+          break;
+        }
+
+        // Normalize player input (force-case)
+        playerSelection = playerSelection.toLowerCase();
+
+        // Check for invalid entry (not bear/ninja/hunter)
+        if (!validChoices.includes(playerSelection)) {
+          document.getElementById(resultElementId).innerHTML =
+            "Invalid entry. Please press F5 to play again.";
+          playAgain = false;
+          break;
+        }
+
+        // Randomize computer's choice
+        computerIndex = Math.floor(Math.random() * validChoices.length);
+        computerSelection = validChoices[computerIndex];
+
+        // Compare results (CA7 logic + else if)
+        switch (playerSelection) {
+          case "bear":
+            if (computerSelection === "bear") {
+              resultMessage = "It's a tie!";
+            } else if (computerSelection === "ninja") {
+              resultMessage = "You WIN!!";
+            } else {
+              resultMessage = "You Lose!";
+            }
+            break;
+
+          case "ninja":
+            if (computerSelection === "ninja") {
+              resultMessage = "It's a tie!";
+            } else if (computerSelection === "hunter") {
+              resultMessage = "You WIN!!";
+            } else {
+              resultMessage = "You Lose!";
+            }
+            break;
+
+          case "hunter":
+            if (computerSelection === "hunter") {
+              resultMessage = "It's a tie!";
+            } else if (computerSelection === "bear") {
+              resultMessage = "You WIN!!";
+            } else {
+              resultMessage = "You Lose!";
+            }
+            break;
+        }
+
+        // Includes both the player's and computer's choices
+        gameMessage =
+          playerName +
+          ", You picked " +
+          playerSelection +
+          "! The computer picked " +
+          computerSelection +
+          "! " +
+          resultMessage;
+
+        // Display the same message in the console (CA7)
+        console.log(gameMessage);
+
+        // Display the message on the HTML page using innerHTML
+        document.getElementById(resultElementId).innerHTML =
+          "Until we meet again " + playerName + "!";
+
+        // Combined results + play again prompt
+        again = prompt(
+          gameMessage + "\n\nWould you like to play again, Yes or No?"
+        );
+
+        if (again === null) {
+          alert("Game canceled. Thanks for playing!");
+          playAgain = false;
+        } else if (again.toLowerCase() === "yes") {
+          playAgain = true;
+        } else if (again.toLowerCase() === "no") {
+          playAgain = false;
+          alert("Thanks for playing, " + playerName + "!");
+        }
+      }
+    </script>
+  </body>
+</html>
